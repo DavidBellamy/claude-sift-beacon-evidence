@@ -42,3 +42,31 @@ grep -a -r -l 's-cdn.anthropic.com/images/' ~/Library/"Application Support"/Clau
 ```
 
 *Note: If you share your own terminal output publicly, scrub `S=`, `ui=`, and `uu=` first (append `| sed -E 's/([?&](S|ui|uu)=)[^&]*/\1<REDACTED>/g'`).*
+
+---
+
+## Check Your Own Machine (Cross-Platform)
+
+To scan **all** cached Claude Desktop beacon files on **macOS, Linux, or Windows** (not just the first match), run the included read-only Python 3 script:
+
+```bash
+# Privacy-safe summary (redacts account/session IDs, chat UUIDs, and titles)
+python3 check_cache.py
+
+# Inspect plaintext titles locally (do NOT post this output publicly)
+python3 check_cache.py --show-titles
+
+# Specify a custom cache directory (e.g. this repo directory to test)
+python3 check_cache.py --cache-dir .
+```
+
+Default cache locations checked automatically:
+- **macOS:** `~/Library/Application Support/Claude/Cache/Cache_Data`
+- **Linux:** `$XDG_CONFIG_HOME/Claude/Cache/Cache_Data` (defaults to `~/.config/Claude/Cache/Cache_Data`)
+- **Windows:** `%APPDATA%\Claude\Cache\Cache_Data`
+
+What it reports:
+- Cached `s-cdn.anthropic.com/s.js` and `s-cdn.anthropic.com/images/*.gif` beacon file counts
+- Number of unique `(title, url)` pairs and whether `/chat/<uuid>` pages were sent
+- Query parameter count per beacon (fingerprinting telemetry)
+- Timezone reported in `ft=` (if sharing output publicly, consider removing this line too)
